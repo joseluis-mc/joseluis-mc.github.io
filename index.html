@@ -1,152 +1,23 @@
-<!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    
-    <title>José Luis Méndez</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏡</text></svg>">
-    <meta name="description" content="Pagina personal de José Luis Méndez">
-    
-    <!-- Open Graph (Recommended minimum) -->
-    <meta property="og:title" content="José Luis Méndez">
-    <meta property="og:description" content="Pagina personal de José Luis Méndez">
-    <meta property="og:image" content="img/site-image.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-    
-    <header>
-      <h1>
-        <a href="#home">José Luis Méndez</a>
-      </h1>
-      <nav>
-        <a href="#blog">✍️ Blog</a>
-        <a href="#portfolio">💼 Portafolio</a>
-        <a href="#about">ℹ️ Sobre esta página</a>
-      </nav>
-    </header>
-    
-    <main>
-      
-      <section id="home">
-        
-        <h1>¡Hola! Soy José Luis. ✌🏼</h1>
+---
+layout: default
+---
+{% for post in paginator.posts %}
+<article>
+  <h2 class="post-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+  {% include fecha.html date=post.date %}
+  <div class="post-body">
+{{ post.content }}
+  </div>
+</article>
+{% endfor %}
 
-        <p>Fui analista de datos en gobiernos municipales y empresas privadas. He liderado equipos para crear productos web basados en datos. Estudié economía en el <a href="https://www.itam.mx/">ITAM</a> y estoy trabajando en mi tesis de licenciatura.</p>
-        <p>🤓 Lo que más me divierte hacer es crear productos de datos e inteligencia, especialmente si son <b>geoespaciales</b>.
-        <p>🗂 Podrás encontrar los proyectos en los que he trabajado en mi <a href="https://github.com/joseluis-mc">GitHub</a> y en mi <a href="#portfolio">Portafolio</a> 💼.</p>
+<nav class="pager" aria-label="Páginas">
+  {% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}">← Entradas anteriores</a>{% endif %}
+  {% if paginator.previous_page %}<a class="next" href="{{ paginator.previous_page_path | relative_url }}">Entradas recientes →</a>{% endif %}
+</nav>
 
-        <br>
-
-        <h1>💬 Contacto</h1>
-
-        <p>Gracias por tu interés en mi trabajo. Si quieres contactarme puedes enviarme un <a href="mailto: mendezcarrillojl@gmail.com">correo electrónico</a> 📧.
-        
-      </section>
-      
-      <section id="about">
-        
-        <h1>Sobre esta página</h1>
-        <p>Esta página está basada en la página web de <a href="https://carlineng.com/#home">Carlin Eng</a>, que a su vez está basada en el formato de <a href="https://github.com/cadars/john-doe/">John Doe</a>. Ese formato es un sitio web de un solo archivo escrito solamente con HTML y algo de CSS. Si quieres ver el código de este sitio lo podrás encontrar <a href="https://github.com/joseluis-mc/joseluis-mc.github.io">aquí</a>.</p>
-
-      </section>
-      
-      <section id="blog">
-
-        <!--
-          Para agregar una entrada:
-            1. Crea un archivo HTML en la carpeta posts/ (ej. posts/mi-nuevo-post.html)
-            2. Copia uno de los <article> de abajo y actualiza:
-               - el atributo data-post con el nombre del archivo (sin la ruta)
-               - el título dentro de <h2>
-               - la fecha en <time>
-            3. El contenido se carga automáticamente al hacer clic.
-
-          Para eliminar una entrada, borra el <article> y el archivo de posts/.
-        -->
-
-        <article data-post="viajar-en-el-tiempo.html">
-          <h2 class="post-title">Viajar en el tiempo</h2>
-          <time datetime="2023-01-01">01.01.2023</time>
-          <div class="post-body"></div>
-        </article>
-
-      </section>
-
-      <section id="portfolio">
-
-        <div class="slides">
-          <figure>
-            <p>He colaborado en proyectos para crear tres tipos de productos: chatbots, tableros de datos y aplicaciones web.</p>
-          </figure>
-          <figure>
-            <h1>Seguridad Vial - San Pedro Garza García</h1>
-            <p>Tablero con visualizaciones utilizando los datos de hechos viales en el municipio entre 2015 y 2021.</p>
-            <a href="https://seguridadvial.sanpedro.gob.mx/">Enlace</a>
-          </figure>
-          <figure>
-            <h1>Chatbot San Pedro Street &amp; Food Market</h1>
-            <p>Chatbot en WhatsApp, Facebook e Instagram para registrar expositores, responder a preguntas frecuentes y recibir pagos.</p>
-            <a href="https://instagram.com/streetmarketmx?igshid=YmMyMTA2M2Y=">Enlace</a>
-          </figure>
-          <figure>
-            <h1>Esperanza</h1>
-            <p>Chatbot para el Poder Judicial de Puebla que informa a mujeres sobre cómo solicitar una orden de protección en ese Estado.</p>
-            <a href="https://www.facebook.com/Esperanza-del-Poder-Judicial-del-Estado-de-Puebla-103129299112056">Enlace</a>
-          </figure>
-          <figure>
-            <h1>Veamos Monterrey</h1>
-            <p>Chatbot para un programa que realiza exámenes de la vista y entrega lentes gratuitos a estudiantes de primaria y secundaria en Monterrey. El chatbot responde preguntas frecuentes y recibe solicitudes para participar en el programa.</p>
-            <a href="https://wa.link/n5j63s">Enlace</a>
-          </figure>
-          <figure>
-            <h1>Chatbot Notaría #2 de Monterrey</h1>
-            <p>Chatbot en WhatsApp y Facebook para responder a preguntas frecuentes, enviar requisitos por correo electrónico, agendar citas y recibir documentos para trámites.</p>
-            <a href="https://www.facebook.com/notaria2mty">Enlace</a>
-          </figure>
-        </div>
-
-      </section>
-
-    </main>
-
-    <script>
-      // Blog post loader
-      // Clicking a post title fetches its HTML file and injects it inline.
-      // Posts live in the posts/ folder alongside index.html.
-
-      document.querySelectorAll('#blog article').forEach(function(article) {
-        var title = article.querySelector('.post-title');
-        var body  = article.querySelector('.post-body');
-        var file  = article.dataset.post;
-        var loaded = false;
-        var open   = false;
-
-        title.addEventListener('click', function() {
-          open = !open;
-          article.classList.toggle('is-open', open);
-
-          if (open && !loaded) {
-            body.innerHTML = '<span class="loading">Cargando\u2026</span>';
-            fetch('posts/' + file)
-              .then(function(r) {
-                if (!r.ok) throw new Error('No se pudo cargar el post.');
-                return r.text();
-              })
-              .then(function(html) {
-                body.innerHTML = html;
-                loaded = true;
-              })
-              .catch(function(err) {
-                body.innerHTML = '<p class="error">Error al cargar la entrada. Intenta de nuevo.</p>';
-              });
-          }
-        });
-      });
-    </script>
-
-  </body>
-</html>
+<script>
+  // Los enlaces del sitio anterior (#portfolio, #about) siguen funcionando.
+  if (location.hash === '#portfolio') location.replace("{{ '/sobre-mi/#portafolio' | relative_url }}");
+  if (location.hash === '#about') location.replace("{{ '/sobre-mi/' | relative_url }}");
+</script>

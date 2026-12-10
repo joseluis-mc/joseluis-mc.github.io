@@ -1,0 +1,41 @@
+# Ajustes del sitio. GitHub Pages lee este archivo cada vez que publicas.
+
+title: José Luis Méndez
+description: Blog personal de José Luis Méndez
+author:
+  name: José Luis Méndez
+email: mendezcarrillojl@gmail.com
+url: https://joseluismendez.com
+lang: es-MX
+timezone: America/Monterrey
+
+# Direcciones de las entradas: /2026/12/mi-tesis/
+permalink: /:year/:month/:title/
+
+# Entradas por página en el inicio
+paginate: 5
+paginate_path: /pagina/:num/
+
+plugins:
+  - jekyll-feed       # RSS en /feed.xml
+  - jekyll-paginate   # "Entradas anteriores" en el inicio
+  - jekyll-seo-tag    # título y vista previa para buscadores y redes
+  - jekyll-sitemap    # mapa del sitio para buscadores
+
+seo_paginator_message: "Página %{current} de %{total} | "
+
+# Valores automáticos, para no repetirlos en cada archivo
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /img/site-image.png
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+# Archivos del repositorio que no son parte del sitio
+exclude:
+  - README.md

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏡</text></svg>">
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+    {% seo %}
+    {% feed_meta %}
+  </head>
+  <body>
+
+    <header>
+      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav>
+        <a href="{{ '/archivo/' | relative_url }}"{% if page.url == '/archivo/' %} aria-current="page"{% endif %}>Archivo</a>
+        <a href="{{ '/sobre-mi/' | relative_url }}"{% if page.url == '/sobre-mi/' %} aria-current="page"{% endif %}>Sobre mí</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      </nav>
+    </header>
+
+    <main>
+{{ content }}
+    </main>
+
+    <footer>
+      <p>© {{ site.time | date: "%Y" }} {{ site.title }} · <a href="mailto:{{ site.email }}">Correo</a></p>
+    </footer>
+
+  </body>
+</html>

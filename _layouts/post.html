@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article>
+  <h1 class="post-title">{{ page.title }}</h1>
+  {% include fecha.html date=page.date %}
+  <div class="post-body">
+{{ content }}
+  </div>
+</article>
+
+<nav class="pager" aria-label="Otras entradas">
+  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% endif %}
+  {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>{% endif %}
+</nav>
