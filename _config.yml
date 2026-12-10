@@ -2,6 +2,10 @@
 
 title: José Luis Méndez
 description: Blog personal de José Luis Méndez
+
+# Mensaje debajo de tu nombre. Déjalo vacío ("") para ocultarlo.
+lema: "Tecnología, política, negocios y correr."
+
 author:
   name: José Luis Méndez
 email: mendezcarrillojl@gmail.com

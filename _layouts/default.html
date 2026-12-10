@@ -12,7 +12,10 @@
   <body>
 
     <header>
-      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <div class="site-name">
+        <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        {% if site.lema and site.lema != "" %}<p class="lema">{{ site.lema }}</p>{% endif %}
+      </div>
       <nav>
         <a href="{{ '/archivo/' | relative_url }}"{% if page.url == '/archivo/' %} aria-current="page"{% endif %}>Archivo</a>
         <a href="{{ '/sobre-mi/' | relative_url }}"{% if page.url == '/sobre-mi/' %} aria-current="page"{% endif %}>Sobre mí</a>

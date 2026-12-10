@@ -62,6 +62,7 @@ main a[href*="//"]:after {
   content: "\2197\FE0E";
   color: var(--textcolor);
   opacity: .4;
+  display: inline-block; /* para que no se subraye */
 }
 
 /* ------- Encabezado y pie ------- */
@@ -74,8 +75,17 @@ header {
   margin-bottom: 3.5em;
 }
 
+.site-name {
+  flex: 1 1 14em;
+}
+
 .site-title {
   font-weight: 700;
+}
+
+.lema {
+  font-size: .85em;
+  opacity: .7;
 }
 
 header nav {
@@ -150,6 +160,21 @@ article > time {
 
 .post-body li + li {
   margin-top: .3em;
+}
+
+/* Enlaces subrayados dentro del texto */
+.post-body :is(p, li, td) a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
+}
+
+.post-body :is(p, li, td) a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.post-body .archive a:not(:hover) {
+  text-decoration: none;
 }
 
 blockquote {
